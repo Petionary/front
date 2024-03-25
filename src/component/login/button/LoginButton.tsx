@@ -1,9 +1,10 @@
 'use client';
-import React, {useMemo} from 'react';
+import React, {useCallback, useEffect, useMemo} from 'react';
 import {GoogleIcon, KakaoIcon, NaverIcon} from '@/icons/default';
-import {useRouter} from 'next/navigation';
+import {useRouter} from 'next/router';
 import {url} from '@/utils/url';
 import axios from 'axios';
+import {useSearchParams} from 'next/navigation';
 
 /**************************************************
  * 소셜 로그인 버튼
@@ -32,7 +33,7 @@ type TProps = {
 };
 
 function LoginButton({loginType}: TProps) {
-	const {push} = useRouter();
+	const params = useSearchParams();
 
 	const loginData = useMemo(() => {
 		return loginInfo[loginType];
@@ -51,24 +52,30 @@ function LoginButton({loginType}: TProps) {
 	};
 
 	const onClickLogin = () => {
-		// switch (loginType) {
-		// 	case loginInfo.kakao.value:
-		// 		getKakaoAuthInfo();
-		// 		break;
-		// 	case loginInfo.naver.value:
-		// 		getNaverAuthInfo();
-		// 		break;
-		// 	default:
-		// 		return;
-		// }
-		//
-		// const code = new URL(window.location.href).searchParams.get('code');
-		// console.log(code);
-
-		push(url.home);
-		//
-		// push('/');
+		switch (loginType) {
+			case loginInfo.kakao.value:
+				getKakaoAuthInfo();
+				break;
+			case loginInfo.naver.value:
+				getNaverAuthInfo();
+				break;
+			default:
+				return;
+		}
 	};
+
+	const getToken = useCallback((code) => {
+		const res = axios.get(
+			process.env.NEXT_PUBLIC_API_URL + '/login/oauth2/kakao-login',
+			{params: {code}},
+		);
+	}, []);
+
+	useEffect(() => {
+		if (params.get('code')) {
+			getToken(params.get('code'));
+		}
+	}, []);
 
 	return (
 		<div>
