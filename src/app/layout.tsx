@@ -5,10 +5,12 @@ import Head from '@/app/head';
 import Footer from '@/component/footer/Footer';
 import Providers from '@/providers/Providers';
 import Header from '@/component/header/Header';
+import Script from 'next/script';
 
 /**************************************************
  * 전역 Layout
  **************************************************/
+
 export default function RootLayout({children}: {children: React.ReactNode}) {
 	return (
 		<html>
