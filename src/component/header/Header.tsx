@@ -17,18 +17,6 @@ const data = {
 		alt: '프로젝트 로고',
 		src: '/logo_img.png',
 	},
-	panel: {
-		myPage: {
-			value: 'my',
-			label: 'MY',
-			icon: MyPageIcon,
-		},
-		logout: {
-			value: 'logout',
-			label: 'LOGOUT',
-			icon: LogoutIcon,
-		},
-	},
 };
 
 function Header() {
