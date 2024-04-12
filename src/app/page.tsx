@@ -9,13 +9,12 @@ import MyModal from '@/component/modal/Modal';
 function Home() {
 	return (
 		<div id={'yourAppElement'} className={'w-[100%]'}>
-			{/*<MyModal height={'10px'} />*/}
 			<ProjectSummary />
 			<PageSummary pageKey={oPageKey.best} />
 			<PageSummary pageKey={oPageKey.new} />
 			<PageSummary pageKey={oPageKey.report} />
 
-			<MyModal />
+			{/*<MyModal />*/}
 		</div>
 	);
 }
